@@ -269,52 +269,71 @@ ul,ol{padding:0;list-style:none}
 .on-dark .crumbs{color:#AFBBD1}
 .on-dark .crumbs [aria-current]{color:#fff}
 
-/* ---------- Hero (home) ---------- */
-.hero{position:relative;background:var(--paper);overflow:hidden}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:min(calc(100svh - var(--header-h) - 38px),860px);padding-block:clamp(40px,5vw,72px)}
-.hero__content{display:grid;gap:26px;align-content:center;max-width:620px}
-.hero__slogan{font-size:clamp(34px,3.6vw,50px);line-height:1;margin-bottom:-6px}
-.hero__title{font:600 clamp(42px,5.2vw,80px)/1 var(--f-display);letter-spacing:-.015em}
-.hero__title em{font-style:italic;font-weight:500;color:var(--blue)}
-.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.hero__note{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
-.hero__note a{color:var(--ink);font-weight:600;white-space:nowrap}
-.hero__note a:hover{color:var(--blue)}
-.hero__visual{position:relative;align-self:stretch;min-height:520px}
+/* Arch frame — brand motif echoing the oval logo */
 .arch{position:relative;overflow:hidden;border-radius:999px 999px var(--radius) var(--radius);background:var(--sand)}
-.hero__arch{position:absolute;inset:0 0 0 8%;box-shadow:var(--shadow-lg)}
+
+/* ---------- Hero (home): full-bleed photo slideshow ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy-900);color:#fff}
+.hero__bg{position:absolute;inset:0;z-index:-2}
 .hero__slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
 .hero__slide.is-active{opacity:1}
-.hero__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+.hero__slide img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(1.08);transition:transform 8s linear}
 .hero__slide.is-active img{transform:scale(1)}
-.hero__ring{position:absolute;left:0;top:14%;width:34%;aspect-ratio:1;border:1px solid var(--teal-300);border-radius:50%;opacity:.55;pointer-events:none}
-.hero__badge{position:absolute;left:0;bottom:9%;z-index:2;display:flex;align-items:center;gap:16px;padding:16px 22px 16px 16px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow);max-width:340px}
-.hero__badge-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--teal-100);color:var(--teal);flex:none}
-.hero__badge-ic svg{width:24px;height:24px}
-.hero__badge b{display:block;font-size:15px;line-height:1.25}
-.hero__badge span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
-.hero__caption{position:absolute;right:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:14px}
-.hero__label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(7,24,52,.72);backdrop-filter:blur(8px);color:#fff;border-radius:var(--radius);font-size:13px;font-weight:500;transition:background-color .2s}
-.hero__label:hover{background:var(--blue)}
+/* brand-navy veil: solid behind the copy, clear over the furniture */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(7,24,52,.92) 0%,rgba(7,24,52,.78) 32%,rgba(7,24,52,.38) 58%,rgba(7,24,52,.05) 82%),
+    linear-gradient(0deg,rgba(7,24,52,.7) 0%,rgba(7,24,52,0) 30%)}
+.hero__in{display:grid;grid-template-rows:1fr auto;min-height:clamp(600px,calc(100svh - var(--header-h) - 38px),860px);padding-block:clamp(40px,5vw,72px) clamp(20px,2.4vw,30px);gap:32px}
+.hero__content{display:grid;gap:22px;align-content:center;max-width:780px}
+.eyebrow--light{color:var(--teal-300)}
+.eyebrow--light::before{background:var(--teal-300)}
+.hero__slogan{font-size:clamp(34px,3.6vw,52px);line-height:1;margin-bottom:-6px;color:#fff}
+.hero__title{font:600 clamp(42px,5vw,78px)/1.02 var(--f-display);letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.hero__title em{font-style:italic;font-weight:500;color:#8ED0D5}
+.hero__lead{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#D5DDEA;max-width:560px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero__note{display:flex;align-items:center;gap:12px;font-size:14px;color:#B9C5D9}
+.hero__note svg{width:18px;height:18px;color:var(--teal-300)}
+.hero__note a{color:#fff;font-weight:600;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .2s}
+.hero__note a:hover{border-color:#fff}
+.hero__bar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
+.hero__badge{display:flex;align-items:center;gap:14px;color:#fff}
+.hero__badge-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:var(--teal-300);flex:none;transition:background-color .2s,border-color .2s}
+.hero__badge-ic svg{width:22px;height:22px}
+.hero__badge:hover .hero__badge-ic{background:rgba(255,255,255,.1);border-color:#fff}
+.hero__badge b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.hero__badge span span{display:block;font-size:13px;color:#B9C5D9;line-height:1.4}
+.hero__caption{display:flex;align-items:center;gap:14px}
+.hero__label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:var(--radius);font-size:13px;font-weight:500;transition:background-color .2s,opacity .3s}
+.hero__label svg{width:16px;height:16px}
+.hero__label:hover{background:var(--blue);border-color:var(--blue)}
 .hero__label[aria-hidden="true"]{opacity:0;pointer-events:none}
-.hero__dots{display:flex;gap:6px;padding:10px 12px;background:rgba(7,24,52,.5);backdrop-filter:blur(8px);border-radius:999px}
-.hero__dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:width .3s var(--ease),background-color .3s}
-.hero__dots button[aria-current="true"]{width:22px;border-radius:4px;background:#fff}
+.hero__dots{display:flex;gap:4px;padding:6px 8px;background:rgba(7,24,52,.45);backdrop-filter:blur(8px);border-radius:999px}
+.hero__dots button{position:relative;width:20px;height:20px;border-radius:50%}
+.hero__dots button::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:4px;background:rgba(255,255,255,.5);transition:width .3s var(--ease),margin .3s var(--ease),background-color .3s}
+.hero__dots button[aria-current="true"]{width:32px}
+.hero__dots button[aria-current="true"]::before{width:22px;margin-left:-11px;background:#fff}
 @media (max-width:1024px){
-  .hero__grid{grid-template-columns:1fr;min-height:0;padding-top:28px}
-  .hero__visual{min-height:0;aspect-ratio:4/3.4;order:-1}
-  .hero__arch{inset:0}
-  .hero__ring{display:none}
-  .hero__badge{left:16px;bottom:16px;max-width:300px;padding:12px 16px 12px 12px}
-  .hero__caption{right:12px;bottom:auto;top:auto}
+  .hero::before{background:
+    linear-gradient(90deg,rgba(7,24,52,.9) 0%,rgba(7,24,52,.72) 50%,rgba(7,24,52,.35) 100%),
+    linear-gradient(0deg,rgba(7,24,52,.75) 0%,rgba(7,24,52,0) 35%)}
 }
 @media (max-width:760px){
-  .hero__visual{aspect-ratio:4/4.2}
-  .arch{border-radius:999px 999px var(--radius) var(--radius)}
+  .hero__in{min-height:calc(100svh - var(--header-h) - 12px);padding-block:40px 18px;gap:22px}
+  .hero__content{align-content:end;gap:16px}
+  .hero .eyebrow,.hero__note{display:none}
+  .hero__slogan{font-size:34px}
+  .hero__lead{font-size:15.5px}
+  .hero::before{background:linear-gradient(0deg,rgba(7,24,52,.96) 0%,rgba(7,24,52,.88) 45%,rgba(7,24,52,.25) 75%,rgba(7,24,52,.05) 100%)}
+  .hero__slide img{object-position:65% center}
+  .hero__cta .btn{flex:1 1 100%}
+  .hero__bar{padding-top:16px}
   .hero__badge{display:none}
-  .hero__caption{right:12px;bottom:12px}
   .hero__label{display:none}
+  .hero__bar{justify-content:flex-start}
 }
+@media (min-height:1000px) and (max-width:760px){.hero__in{min-height:720px}}
 
 /* Trust strip */
 .trust{border-block:1px solid var(--line);background:var(--paper)}

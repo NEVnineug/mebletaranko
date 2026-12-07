@@ -491,7 +491,7 @@ def build_home():
     for i, u in enumerate(slides):
         meta = next((v for k, v in slide_meta.items() if k in u), (None, ''))
         link = f' data-link="{r(C.u_collection(meta[0]))}" data-label="{esc(meta[1])}"' if meta[0] else ' data-label=""'
-        sl_html.append(f'<div class="hero__slide{" is-active" if i == 0 else ""}"{link}>{img(u, "Інтер’єр з меблями Taranko" + (" — " + meta[1] if meta[1] else ""), "(max-width:1024px) 100vw, 56vw", eager=(i == 0))}</div>')
+        sl_html.append(f'<div class="hero__slide{" is-active" if i == 0 else ""}"{link}>{img(u, "Інтер’єр з меблями Taranko" + (" — " + meta[1] if meta[1] else ""), "100vw", eager=(i == 0))}</div>')
         dots.append(f'<button type="button" aria-label="Слайд {i + 1}"{" aria-current=" + chr(34) + "true" + chr(34) if i == 0 else ""}></button>')
 
     room_imgs = {
@@ -541,24 +541,23 @@ def build_home():
 
     body = f'''
 <section class="hero" aria-label="Meble Taranko">
-  <div class="container hero__grid">
+  <div class="hero__bg" data-hero aria-hidden="true">
+    {''.join(sl_html)}
+  </div>
+  <div class="container hero__in">
     <div class="hero__content">
-      <p class="eyebrow">Офіційний представник фабрики в Україні</p>
+      <p class="eyebrow eyebrow--light">Офіційний представник фабрики в Україні</p>
       <p class="hero__slogan script" aria-hidden="true">Марка поколінь</p>
       <h1 class="hero__title">Польські меблі Taranko з&nbsp;<em>натурального дерева</em></h1>
-      <p class="lead">Класичні та сучасні колекції для вітальні, спальні, їдальні, кабінету й готелів. Професійна консультація, найкращі ціни та найновіші колекції — у фірмовому салоні в Луцьку та онлайн.</p>
+      <p class="hero__lead">Класичні та сучасні колекції для вітальні, спальні, їдальні, кабінету й готелів. Професійна консультація, найкращі ціни та найновіші колекції — у фірмовому салоні в Луцьку та онлайн.</p>
       <div class="hero__cta">
-        <button class="btn btn--lg" type="button" data-lead="Консультація (головний екран)">Отримати консультацію {icon('arrow')}</button>
-        <a class="btn btn--ghost btn--lg" href="{r(U['catalog'])}">Переглянути каталог</a>
+        <button class="btn btn--light btn--lg" type="button" data-lead="Консультація (головний екран)">Отримати консультацію {icon('arrow')}</button>
+        <a class="btn btn--outline-light btn--lg" href="{r(U['catalog'])}">Переглянути каталог</a>
       </div>
       <p class="hero__note">{icon('phone')} Або зателефонуйте: {phone_link(0)}</p>
     </div>
-    <div class="hero__visual">
-      <span class="hero__ring" aria-hidden="true"></span>
-      <div class="arch hero__arch" data-hero>
-        {''.join(sl_html)}
-      </div>
-      <div class="hero__badge"><span class="hero__badge-ic">{icon('store')}</span><span><b>Фірмовий салон у Луцьку</b><span>ТЦ «Глобус», 3 поверх · понад 18 років</span></span></div>
+    <div class="hero__bar">
+      <a class="hero__badge" href="{r(U['contacts'])}"><span class="hero__badge-ic">{icon('store')}</span><span><b>Фірмовий салон у Луцьку</b><span>ТЦ «Глобус», 3 поверх · понад 18 років</span></span></a>
       <div class="hero__caption"><a class="hero__label" href="#" data-hero-label>{icon('arrow-up-right')} <span></span></a><div class="hero__dots" data-hero-dots>{''.join(dots)}</div></div>
     </div>
   </div>
