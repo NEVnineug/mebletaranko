@@ -1210,11 +1210,70 @@ def build_service():
 
     # 404 (served at any depth by static hosts: links are made absolute through <base>)
     set_page('404.html')
-    body404 = f'''<section class="nf"><div class="container container--narrow" style="display:grid;gap:22px;justify-items:center">
-  <p class="nf__code" aria-hidden="true">404</p>
-  <h1 class="h1" style="margin-top:-60px">Сторінку не знайдено</h1>
-  <p class="lead">Можливо, сторінку перенесено під час оновлення сайту. Скористайтеся пошуком або перейдіть до каталогу.</p>
-  <div class="flex-gap" style="justify-content:center"><button class="btn" type="button" data-search>{icon('search')} Пошук по колекціях</button><a class="btn btn--ghost" href="ua/kollektsii/">Каталог</a><a class="btn btn--ghost" href="ua/">На головну</a></div>
+    # styles and artwork are plain strings (no f-string brace escaping)
+    css404 = """<style>
+.mt404{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding-block:clamp(40px,6vw,88px) clamp(64px,8vw,120px);background:radial-gradient(55% 50% at 50% 28%,var(--white) 0%,transparent 72%)}
+.mt404__in{display:grid;justify-items:center;gap:20px}
+.mt404__stage{width:min(600px,100%)}
+.mt404__stage svg{display:block;width:100%;height:auto;overflow:visible}
+.mt404__num{font-family:var(--f-display);font-weight:600;font-size:230px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;fill:var(--navy)}
+.mt404__glare{animation:mt404Glare 6s var(--ease) infinite}
+.mt404__drawer{animation:mt404Drawer 5.5s var(--ease) infinite}
+.mt404__h{max-width:24ch;margin-top:4px}
+.mt404__h .script{display:block;font-size:.82em;line-height:1.15;margin-top:6px}
+.mt404__txt{max-width:620px}
+.mt404__cta{justify-content:center;margin-top:6px}
+.mt404__label{margin-top:22px}
+.mt404__rooms{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px}
+.mt404__contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.mt404__contact a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);transition:color .2s}
+.mt404__contact a:hover{color:var(--blue)}
+.mt404__tel{display:inline-flex;align-items:center;gap:8px}
+.mt404__contact svg{width:18px;height:18px;color:var(--teal)}
+@keyframes mt404Glare{0%,55%{transform:translateX(-150px)}85%,100%{transform:translateX(150px)}}
+@keyframes mt404Drawer{0%,12%{transform:translateY(0)}28%,70%{transform:translateY(9px)}86%,100%{transform:translateY(0)}}
+@media (max-width:560px){.mt404__cta .btn{flex:1 1 100%}.mt404__contact{flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){.mt404 *{animation:none!important;transition:none!important}.mt404__drawer{transform:translateY(9px)}.mt404__glare{transform:translateX(-20px)}}
+</style>
+"""
+    art404 = """<svg viewBox="0 0 560 340" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mt404Wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8774C"/><stop offset="1" stop-color="#7C5131"/></linearGradient>
+      <linearGradient id="mt404Front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E5F3A"/><stop offset=".5" stop-color="#A97A4F"/><stop offset="1" stop-color="#8A5B37"/></linearGradient>
+      <linearGradient id="mt404Glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E1F0F1"/><stop offset=".55" stop-color="#B9D6DB"/><stop offset="1" stop-color="#8DB7C0"/></linearGradient>
+      <clipPath id="mt404Oval"><ellipse cx="280" cy="128" rx="50" ry="78"/></clipPath>
+    </defs>
+    <ellipse cx="280" cy="330" rx="210" ry="8" fill="#0B2350" opacity=".08"/>
+    <text class="mt404__num" x="146" y="226" text-anchor="middle">4</text>
+    <text class="mt404__num" x="414" y="226" text-anchor="middle">4</text>
+    <path d="M262 214h36l6 12h-48z" fill="#7C5131"/>
+    <ellipse cx="280" cy="128" rx="62" ry="90" fill="url(#mt404Wood)"/>
+    <ellipse cx="280" cy="128" rx="56" ry="84" fill="none" stroke="#C9A45C" stroke-width="2"/>
+    <path d="M262 40c6-10 12-14 18-14s12 4 18 14c-6-3-12-4-18-4s-12 1-18 4z" fill="#C9A45C"/>
+    <circle cx="280" cy="30" r="4" fill="#C9A45C"/>
+    <ellipse cx="280" cy="128" rx="50" ry="78" fill="url(#mt404Glass)"/>
+    <g clip-path="url(#mt404Oval)"><g class="mt404__glare"><path d="M250 30l26 0-60 200h-26z" fill="#fff" opacity=".55"/><path d="M286 30h10l-60 200h-10z" fill="#fff" opacity=".4"/></g></g>
+    <ellipse cx="280" cy="128" rx="50" ry="78" fill="none" stroke="#5C3A21" stroke-opacity=".35" stroke-width="1.5"/>
+    <rect x="128" y="226" width="304" height="12" rx="3" fill="#6E4529"/>
+    <rect x="138" y="238" width="284" height="80" fill="url(#mt404Wood)"/>
+    <rect x="148" y="282" width="264" height="30" rx="2" fill="url(#mt404Front)" stroke="#6E4529"/>
+    <rect x="156" y="288" width="248" height="18" rx="1.5" fill="none" stroke="#C9A45C" stroke-opacity=".55"/>
+    <path d="M268 297h24" stroke="#C9A45C" stroke-width="4" stroke-linecap="round"/>
+    <rect x="148" y="246" width="264" height="30" rx="2" fill="#3E2615"/>
+    <g class="mt404__drawer"><rect x="148" y="246" width="264" height="30" rx="2" fill="url(#mt404Front)" stroke="#6E4529"/><rect x="156" y="252" width="248" height="18" rx="1.5" fill="none" stroke="#C9A45C" stroke-opacity=".55"/><path d="M268 261h24" stroke="#C9A45C" stroke-width="4" stroke-linecap="round"/><g transform="translate(291 262) rotate(-10)"><path d="M0 0l4 10" stroke="#C9A45C" stroke-width="1.4"/><rect x="-10" y="10" width="34" height="18" rx="3" fill="#fff" stroke="#DCD3C6"/><circle cx="4" cy="13.5" r="1.4" fill="#DCD3C6"/><text x="7" y="24.5" text-anchor="middle" style="font:600 10px var(--f-body);fill:#034493">404</text></g></g>
+    <path d="M146 318h22l-4 12h-14zM392 318h22l-4 12h-14z" fill="#5C3A21"/>
+    <g fill="#49ABB3" opacity=".6"><circle cx="96" cy="70" r="2"/><circle cx="470" cy="54" r="1.6"/><circle cx="500" cy="118" r="1.2"/><circle cx="64" cy="138" r="1.2"/></g>
+  </svg>"""
+    rooms404 = ''.join(f'<a class="chip" href="{r(C.u_facet(s))}">{esc(lbl)}</a>' for s, lbl, _, _ in ROOMS)
+    body404 = css404 + f'''<section class="mt404" aria-labelledby="nf-title"><div class="container mt404__in">
+  <div class="mt404__stage">{art404}</div>
+  <p class="eyebrow">Помилка 404</p>
+  <h1 class="h1 mt404__h" id="nf-title">Перевірили всі шухляди <span class="script">— а сторінки немає</span></h1>
+  <p class="lead mt404__txt">Можливо, сторінку перенесено під час оновлення сайту або посилання застаріло. Скористайтеся пошуком по колекціях чи оберіть приміщення — меблі Taranko на своїх місцях.</p>
+  <div class="flex-gap mt404__cta"><button class="btn btn--lg" type="button" data-search>{icon('search')} Пошук по колекціях</button><a class="btn btn--lg btn--ghost" href="{r(U['catalog'])}">Каталог колекцій</a><a class="btn btn--lg btn--ghost" href="{r(U['home'])}">На головну</a></div>
+  <p class="eyebrow mt404__label">Меблі для приміщень</p>
+  <nav class="mt404__rooms" aria-label="Меблі для приміщень">{rooms404}</nav>
+  <p class="mt404__contact"><span>Підкажемо по телефону:</span><span class="mt404__tel">{icon('phone')}{phone_link(0)}</span><span class="mt404__tel">{icon('phone')}{phone_link(1)}</span><a href="{r(U['contacts'])}">{icon('store')} Салон у Луцьку</a></p>
 </div></section>'''
     base = '''<script>(function(){var p=location.pathname,b='/';if(/\\.github\\.io$/.test(location.hostname)){b='/'+p.split('/')[1]+'/';}document.write('<base href="'+b+'">');})();</script>'''
     page('404.html', 'Сторінку не знайдено | Meble Taranko', 'Сторінку не знайдено.', body404, sitemap=False,
